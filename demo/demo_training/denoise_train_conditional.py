@@ -93,7 +93,8 @@ def train(loader, model, optimizer, device, rattle_particles, downselect_edges, 
     """Training loop for one epoch."""
     start_time = time.time()
     model.train()
-    total_loss = 0.0
+    total_loss = torch.zeros((), device=device)
+    n_batches = len(loader)
     optimizer.zero_grad(set_to_none=True)
     for i, data in enumerate(loader):
         data = data.to(device, non_blocking=PIN_MEMORY)
@@ -101,14 +102,14 @@ def train(loader, model, optimizer, device, rattle_particles, downselect_edges, 
         data = downselect_edges(data)
         with torch.autocast(device_type="cuda", dtype=torch.bfloat16):
             loss = loss_fn(model, data)
-        loss.backward()
-        if (i + 1) % ACCUM == 0:
+        (loss / ACCUM).backward()
+        if (i + 1) % ACCUM == 0 or (i + 1) == n_batches:
             optimizer.step()
             optimizer.zero_grad(set_to_none=True)
-        total_loss += loss.item()
+        total_loss += loss.detach()
 
     epoch_time = time.time() - start_time
-    return total_loss / len(loader), epoch_time
+    return total_loss.item() / n_batches, epoch_time
 
 @torch.no_grad()
 def test(loader, model, device, rattle_particles, downselect_edges, PIN_MEMORY):
