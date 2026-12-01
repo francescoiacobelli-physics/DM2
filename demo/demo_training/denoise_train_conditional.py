@@ -140,11 +140,11 @@ def main():
     LARGE_CUTOFF = 10       # recommend.
     CUTOFF      = 5         # recommend. May not the best value for every system and can affect model performace.
     LEARN_RATE  = 2e-4      # adjustable.
-    NUM_UPDATES = 30000     # need to see convergence in loss plot (more or less).
+    NUM_UPDATES = 40000     # need to see convergence in loss plot (more or less).
     train_ratio = 0.9       # adjustable.
     sigma_max_value = 0.75  # adjust added noise in noisying process (recommend 0.75).
-    path_save_loss_fig = './loss_figure.png'          # adjustable
-    path_save_model = './my_gen-a-sio2-cond-v1.pt'    # adjustable
+    path_save_loss_fig = './loss_figure-cond-100-1.png'          # adjustable
+    path_save_model = './my_gen-a-sio2-cond-100-1-v1.pt'    # adjustable
 
     # ==== Load data ====
     in_0 = ase.io.read('./simu_data/sio2_3000_glass_100k_sample0.dat',format='lammps-data')
@@ -175,8 +175,7 @@ def main():
     ideal_atoms_list = [
         in_0, in_1, in_2, in_3, in_4, in_5,      
         in_6, in_7, in_8, in_9, in_10, in_11,     
-        in_12, in_13, in_14, in_15, in_16, in_17, 
-        in_8, in_19, in_20, in_21, in_22, in_23 
+        in_12, in_13, in_14, in_15, in_16, in_17
     ]
 
     # Create a corresponding list of conditions (i.e, cooling rate)
@@ -184,7 +183,7 @@ def main():
         100.0, 100.0, 100.0, 100.0, 100.0, 100.0,  # 6 samples at 100K/ps
         10.0, 10.0, 10.0, 10.0, 10.0, 10.0,       # 6 samples at 10K/ps
         1.0, 1.0, 1.0, 1.0, 1.0, 1.0,             # 6 samples at 1K/ps
-        0.1, 0.1, 0.1, 0.1, 0.1, 0.1              # 6 samples at 0.1K/ps
+       # 0.1, 0.1, 0.1, 0.1, 0.1, 0.1              # 6 samples at 0.1K/ps
     ]
     # ====================
 
@@ -272,9 +271,8 @@ def main():
     ax2.semilogy(L_valid, label='valid')
     ax2.set_xlabel('Epochs')
     ax2.legend()
-    plt.show()
     plt.savefig(path_save_loss_fig, bbox_inches='tight', dpi=300)
-    
+    plt.show()
     
 
 if __name__ == '__main__':

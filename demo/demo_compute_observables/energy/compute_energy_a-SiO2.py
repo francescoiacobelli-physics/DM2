@@ -18,11 +18,6 @@ In alternativa la cella si passa da riga di comando con --box.
 Uso:
     python compute_energy_a-SiO2.py config.txt --box 24.0 24.0 24.0
     python compute_energy_a-SiO2.py config.txt            # se il file contiene "box Lx Ly Lz"
-
-!!! I PARAMETRI DEL POTENZIALE DI JAKSE NON SONO INCLUSI (vedi PARAMS) !!!
-Vanno copiati dalla tabella del lavoro originale di Jakse et al. (o dal
-file di potenziale usato in Yang & Koda 2026). Lo script si ferma finche'
-restano None, per non produrre energie calcolate con numeri inventati.
 """
 import argparse
 import sys

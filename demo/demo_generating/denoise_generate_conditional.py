@@ -191,9 +191,9 @@ def main(cooling_rate, file_num = None):
         else:
             TEST_FNAME = f'./inital_data/random_sio2_00{file_num}.data'
         if file_num < 10:
-            OUTPUT_FNAME = f'./demo_model_gen_data/denoised_random_sio2_{cooling_rate}k_000{file_num}.extxyz'
+            OUTPUT_FNAME = f'./my_model_gen_data/gen_data_model_trained_in_1_100/denoised_random_sio2_{cooling_rate}k_000{file_num}.extxyz'
         else:
-            OUTPUT_FNAME = f'./demo_model_gen_data/denoised_random_sio2_{cooling_rate}k_00{file_num}.extxyz'
+            OUTPUT_FNAME = f'./my_model_gen_data/gen_data_model_trained_in_1_100/denoised_random_sio2_{cooling_rate}k_00{file_num}.extxyz'
     # ===================#
 
     noisy_atoms = ase.io.read(TEST_FNAME, format='lammps-data')
@@ -229,15 +229,15 @@ def main(cooling_rate, file_num = None):
     print(f"\n✅ Total runtime: {elapsed_minutes:.2f} minutes ({elapsed_minutes/60:.2f} hours)")
 
 
-# if __name__ == "__main__":
-#    cooling_rates= [0.1, 1, 10, 100]
-#    count = 0
-#    for cooling_rate in cooling_rates:
-#        print(f"\n======== Starting denoising with cooling rate: {cooling_rate} K/ps ========")
-#        for n in range(6):
-#            print(f"\n==== Sample {n+count} for cooling rate {cooling_rate} K/ps ====")
-#            main(cooling_rate, n+count)
-#        count += 6
-
 if __name__ == "__main__":
-    main(cooling_rate=100)
+   cooling_rates= [0.1, 1, 10, 100]
+   count = 0
+   for cooling_rate in cooling_rates:
+       print(f"\n======== Starting denoising with cooling rate: {cooling_rate} K/ps ========")
+       for n in range(6):
+           print(f"\n==== Sample {n+count} for cooling rate {cooling_rate} K/ps ====")
+           main(cooling_rate, n+count)
+       count += 6
+
+#if __name__ == "__main__":
+#    main(cooling_rate=100)
